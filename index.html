@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waste2Worth | Sustainable Environmental Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+/* GENERAL STYLES */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#f4f7f6;color:#333;overflow-x:hidden;}
+
+/* HEADER */
+header{backdrop-filter:blur(12px);background:rgba(255,255,255,0.95);display:flex;justify-content:space-between;align-items:center;padding:15px 8%;position:fixed;width:100%;top:0;z-index:1000;border-bottom:1px solid rgba(0,0,0,0.05);}
+.logo{font-size:24px;font-weight:700;color:#1b5e20;}
+nav ul{list-style:none;display:flex;gap:30px;}
+nav ul li a{text-decoration:none;color:#333;font-weight:500;position:relative;}
+nav ul li a::after{content:'';position:absolute;width:0;height:2px;background:#2e7d32;left:0;bottom:-5px;transition:.3s;}
+nav ul li a:hover::after{width:100%;}
+
+/* HERO SECTION */
+.hero{height:100vh;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),url('https://images.unsplash.com/photo-1497436072909-60f360e1d4b1');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:0 20px;}
+.hero h1{font-size:55px;margin-bottom:20px;}
+.hero p{max-width:750px;margin:auto;margin-bottom:30px;font-size:18px;}
+.btn{padding:12px 30px;background:#2e7d32;color:white;border-radius:30px;text-decoration:none;font-weight:600;transition:.3s;display:inline-block;}
+.btn:hover{background:#1b5e20;transform:scale(1.08);} 
+
+/* SECTIONS */
+section{padding:110px 8%;opacity:0;transform:translateY(40px);transition:1s;}
+section.active{opacity:1;transform:translateY(0);} 
+.section-title{text-align:center;margin-bottom:60px;}
+.section-title h2{font-size:36px;color:#1b5e20;}
+
+/* ABOUT US */
+#about{background:#e8f5e9;}
+#about div{max-width:900px;margin:auto;text-align:center;line-height:1.8;}
+#about p{margin-bottom:15px;font-size:17px;color:#333;}
+#about p:first-child{font-size:18px;color:#2e7d32;font-weight:600;margin-bottom:25px;}
+
+/* SERVICES */
+#services{background:linear-gradient(rgba(255,255,255,0.95),rgba(255,255,255,0.95)),url('https://images.unsplash.com/photo-1509395176047-4a66953fd231');background-size:cover;background-position:center;}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;}
+.card{background:white;padding:25px;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,0.08);transition:.4s;text-align:center;}
+.card img{width:100%;border-radius:15px;margin-bottom:15px;height:180px;object-fit:cover;}
+.card:hover{transform:translateY(-10px);} 
+.card i{font-size:28px;color:#2e7d32;margin-bottom:10px;display:block;}
+.learn-btn{margin-top:15px;display:inline-block;padding:8px 20px;border-radius:20px;background:#2e7d32;color:white;text-decoration:none;font-size:14px;transition:.3s;}
+.learn-btn:hover{background:#1b5e20;}
+
+/* STATS */
+.stats{background:#1b5e20;color:white;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:60px 8%;}
+.stat h2{font-size:40px;margin-bottom:10px;}
+
+/* TESTIMONIALS */
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;}
+.testimonial-card{background:white;padding:30px;border-radius:20px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,0.08);transition:.4s;}
+.testimonial-card:hover{transform:scale(1.05);} 
+.testimonial-card img{width:90px;height:90px;border-radius:50%;margin-bottom:15px;object-fit:cover;border:4px solid #2e7d32;} 
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:25px;text-align:center;}
+.team-card{background:white;padding:20px;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,0.08);}
+.team-card img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:10px;}
+.team-card h4{color:#1b5e20;margin-bottom:5px;}
+
+/* CONTACT */
+#contact{background:linear-gradient(rgba(255,255,255,0.95),rgba(255,255,255,0.95)),url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c');background-size:cover;background-position:center;}
+.contact-container{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+.contact-info{background:white;padding:30px;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,0.08);line-height:1.8;}
+iframe{width:100%;height:350px;border-radius:20px;border:none;box-shadow:0 15px 35px rgba(0,0,0,0.1);} 
+
+/* FOOTER */
+footer{background:#1b5e20;color:white;padding:40px 8%;}
+.footer-container{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+.social-icons i{font-size:20px;margin-right:15px;transition:.3s;}
+.social-icons i:hover{transform:scale(1.2);} 
+.copyright{text-align:center;margin-top:30px;font-size:14px;}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{position:fixed;bottom:25px;right:25px;background:#25D366;color:white;font-size:26px;padding:15px;border-radius:50%;box-shadow:0 10px 25px rgba(0,0,0,0.3);z-index:1000;transition:.3s;}
+.whatsapp-float:hover{transform:scale(1.15);} 
+
+/* RESPONSIVE */
+@media(max-width:1200px){.team-grid{grid-template-columns:repeat(3,1fr);} }
+@media(max-width:900px){.services{grid-template-columns:repeat(2,1fr);} .stats{grid-template-columns:repeat(2,1fr);} .testimonial-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:700px){.about-container,.contact-container{grid-template-columns:1fr;} .services,.testimonial-grid,.stats,.team-grid{grid-template-columns:1fr;} .hero h1{font-size:34px;} }
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Waste2Worth</div>
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#team">Team</a></li>
+<li><a href="#testimonials">Testimonials</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div>
+<h1>Turning Waste Into Sustainable Wealth</h1>
+<p>Professional environmental solutions designed to build cleaner communities and create jobs.</p>
+<a href="#contact" class="btn">Partner With Us</a>
+</div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about">
+<div class="section-title"><h2>About Waste2Worth</h2></div>
+<div>
+<p>"Transforming waste into sustainable wealth for communities and the environment."</p>
+<p>Waste2Worth is committed to turning environmental challenges into economic opportunities. We design innovative waste management systems, recycling programs, and community compost projects to support sustainable growth across Kenya.</p>
+<p>Our mission is to create cleaner environments, generate employment, and empower communities while preserving natural resources for future generations.</p>
+<p>Through partnerships with households, businesses, and local governments, we implement practical solutions that benefit both the economy and the environment.</p>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="section-title"><h2>Our Services</h2></div>
+<div class="services">
+  <div class="card">
+    <i class="fas fa-truck"></i>
+    <img src="images/smart.jpg">
+    <h3>Smart Waste Collection</h3>
+    <p>Reliable scheduled waste pickup reducing illegal dumping and health risks.</p>
+    <a href="https://xtranet.co.ke/service/waste-management/" class="learn-btn" target="_blank">Learn More</a>
+  </div>
+  
+  <div class="card">
+    <i class="fas fa-recycle"></i>
+    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952">
+    <h3>Recycling Solutions</h3>
+    <p>Sorting plastics, metals, and paper to feed certified recycling industries.</p>
+    <a href="https://www.google.com/search?q=recycling+solutions+for+home&oq=recycling+solu&gs_lcrp=EgZjaHJvbWUqDQgBEAAYkQIYgAQYigUyBwgAEAAYgAQyDQgBEAAYkQIYgAQYigUyBwgCEAAYgAQyBwgDEAAYgAQyBwgEEAAYgAQyBwgFEAAYgAQyBwgGEAAYgAQyBwgHEAAYgAQyBwgIEAAYgAQyBwgJEAAYgATSAQkyMDU2NmowajmoAgCwAgA&sourceid=chrome&ie=UTF-8" class="learn-btn" target="_blank">Learn More</a>
+  </div>
+  
+  <div class="card">
+    <i class="fas fa-seedling"></i>
+    <img src="https://images.unsplash.com/photo-1598514983318-2f64f8f4796c">
+    <h3>Organic Compost Production</h3>
+    <p>Converting organic waste into nutrient-rich compost for farmers.</p>
+    <a href="https://www.google.com/search?q=organic+compost+production&oq=organic+commpost+pro&gs_lcrp=EgZjaHJvbWUqCQgBEAAYDRiABDIGCAAQRRg5MgkIARAAGA0YgAQyCAgCEAAYFhgeMggIAxAAGBYYHjIICAQQABgWGB4yCggFEAAYBRgNGB4yCggGEAAYCBgNGB4yCggHEAAYCBgNGB4yCggIEAAYCBgNGB4yCggJEAAYCBgNGB7SAQkxNzExMmowajmoAgawAgHxBSLgf4cZ2mZo&sourceid=chrome&ie=UTF-8" class="learn-btn" target="_blank">Learn More</a>
+  </div>
+  
+  <div class="card">
+    <i class="fas fa-industry"></i>
+    <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f">
+    <h3>Industrial Waste Management</h3>
+    <p>Safe and compliant handling of industrial and commercial waste.</p>
+    <a href="https://www.google.com/search?q=industrial+waste+management&sca_esv=35ecfdbcc1b7c7dc&sxsrf=ANbL-n6E6dyGc3kA-kEmyDZFm9NgEISsgA%3A1774726453942&ei=NS3IaeeYObibkdUPuIrwmQU&biw=1920&bih=953&oq=industrial+waste+manage&gs_lp=Egxnd3Mtd2l6LXNlcnAiF2luZHVzdHJpYWwgd2FzdGUgbWFuYWdlKgIIADILEAAYgAQYkQIYigUyCxAAGIAEGJECGIoFMgUQABiABDIFEAAYgAQyCxAAGIAEGJECGIoFMgUQABiABDIFEAAYgAQyChAAGIAEGBQYhwIyBRAAGIAEMgUQABiABEj2gAFQ8wRYjG9wA3gBkAEEmAG6A6ABrkCqAQgyLTIzLjUuMbgBAcgBAPgBAZgCHKACpjeoAhDCAgoQABiwAxjWBBhHwgIKECMYgAQYJxiKBcICBhAAGBYYHsICBxAuGCcY6gLCAgcQIxgnGOoCwgINEC4Y0QMYxwEYJxjqAsICFxAAGIAEGJECGLQCGOcGGIoFGOoC2AEBwgIKEAAYgAQYQxiKBcICEBAuGIAEGNEDGEMYxwEYigXCAgsQABiABBixAxiDAcICCxAuGIAEGLEDGIMBwgIIEAAYgAQYsQPCAgQQIxgnwgIQEAAYgAQYsQMYQxiDARiKBcICChAuGIAEGEMYigXCAg0QABiABBixAxhDGIoFwgIREC4YgAQYsQMY0QMYgwEYxwHCAggQLhiABBixA8ICBRAuGIAEwgIMEC4YgAQYsQMYChgLwgIJEC4YgAQYChgLwgIJEAAYgAQYChgLwgIbEC4YgAQYsQMYChgLGJcFGNwEGN4EGOAE2AEBwgIHEAAYgAQYCpgDEfEFkvRHbjG9Kv2IBgGQBgi6BgYIARABGAGSBwozLjAuMjAuNC4xoAeh4wGyBwgyLTIwLjQuMbgHhzfCBwgwLjkuMTQuNcgHlQGACAA" class="learn-btn" target="_blank">Learn More</a>
+  </div>
+  
+  <div class="card">
+    <i class="fas fa-leaf"></i>
+    <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231">
+    <h3>Environmental Consulting</h3>
+    <p>Helping institutions implement sustainable waste systems.</p>
+    <a href="#contact" class="learn-btn">Learn More</a>
+  </div>
+  
+  <div class="card">
+    <i class="fas fa-users"></i>
+    <img src="https://images.unsplash.com/photo-1618477247222-acbdb0e159b3">
+    <h3>Community Clean-Up Programs</h3>
+    <p>Organized environmental campaigns empowering local residents.</p>
+    <a href="#contact" class="learn-btn">Learn More</a>
+  </div>
+</div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+<div class="section-title"><h2>Our Leadership Team</h2></div>
+<div class="team-grid">
+<div class="team-card"><img src="images/1750687880619.jfif"><h4>Esther Akaitan</h4><p>CEO</p></div>
+<div class="team-card"><img src="images/Mordeccai.jpeg"><h4>Mordeccai Echukut</h4><p>Director</p></div>
+<div class="team-card"><img src="images/Naomi.jpeg"><h4>Naomi Butros</h4><p>Project Manager</p></div>
+<div class="team-card"><img src="images/duop.png"><h4>Nyethak Duop</h4><p>Supervisor</p></div>
+<div class="team-card"><img src="images/Nyakim.jpeg"><h4>Nyakim</h4><p>Operations</p></div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+<div class="section-title"><h2>What Our Clients Say</h2></div>
+<div class="testimonial-grid">
+<div class="testimonial-card">
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+<h4>Jane W.</h4>
+<p>"Waste2Worth transformed our community's waste management. The team is professional and results-oriented!"</p>
+</div>
+<div class="testimonial-card">
+<img src="https://randomuser.me/api/portraits/men/46.jpg">
+<h4>David K.</h4>
+<p>"Their recycling program helped our company reduce costs while staying eco-friendly."</p>
+</div>
+<div class="testimonial-card">
+<img src="https://randomuser.me/api/portraits/women/48.jpg">
+<h4>Mary L.</h4>
+<p>"We now have access to clean compost for our farms. Highly recommended!"</p>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="section-title"><h2>Contact Us</h2></div>
+<div class="contact-container">
+<div class="contact-info">
+<p><strong>Email:</strong> info@waste2worth.co.ke</p>
+<p><strong>Phone:</strong> +254 728342400</p>
+<p><strong>Address:</strong> Eldoret, Kenya</p>
+<p>Send us your queries and let's work together for a cleaner environment!</p>
+</div>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.841801963882!2d35.2696!3d0.5143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1784a32b30fa3a3b%3A0x6f1a44d7d86a5d!2sEldoret%2C%20Kenya!5e0!3m2!1sen!2sus!4v1694448476683!5m2!1sen!2sus" allowfullscreen></iframe>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-container">
+<div>
+<h4>Waste2Worth</h4>
+<p>Turning waste into sustainable wealth. Together, we can create a cleaner, greener Kenya.</p>
+<div class="social-icons">
+<i class="fab fa-facebook-f"></i>
+<i class="fab fa-twitter"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-linkedin-in"></i>
+</div>
+</div>
+<div>
+<h4>Quick Links</h4>
+<ul>
+<li><a href="#home" style="color:white;">Home</a></li>
+<li><a href="#about" style="color:white;">About Us</a></li>
+<li><a href="#services" style="color:white;">Services</a></li>
+<li><a href="#team" style="color:white;">Team</a></li>
+<li><a href="#contact" style="color:white;">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4>Contact</h4>
+<p>Email: info@waste2worth.co.ke</p>
+<p>Phone: +254 728342400</p>
+<p>Address: Eldoret, Kenya</p>
+</div>
+</div>
+<div class="copyright">© 2026 Waste2Worth. All rights reserved.</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/254728342400" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+// Simple scroll animation
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+sections.forEach(section => {
+if(window.scrollY + window.innerHeight - 150 > section.offsetTop){
+section.classList.add('active');
+}
+});
+});
+</script>
+
+</body>
+</html>
